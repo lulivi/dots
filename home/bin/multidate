@@ -1,6 +1,9 @@
 #!/usr/bin/env sh
 
-printf '%s %s %s\n' \
+
+printf '%s - %s %s %s %s\n' \
+    "m:($(( $(date +%-d) * 100 / $(date -d "$(date +%Y-%m-01) next month last day" +%-d) ))%)" \
+    "y:($(( $(date +%-j) * 100 / $(date -d "$(date +%Y)-12-31" +%-j) ))%)" \
     "$(date "+%d/%m(%b)")" \
     "$(date "+ES-%H:%M")" \
     "$(TZ=America/Los_Angeles date "+US-%H:%M")"

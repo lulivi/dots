@@ -99,9 +99,11 @@ eval "$(ssh-agent)"
 
 bonsai() {
     local download_dir="$HOME/.cache/bonsai_repo"
+    if [ ! -f "$download_dir/cbonsai" ]; then
     mkdir -p $download_dir
     git clone https://gitlab.com/jallbrit/cbonsai "$download_dir" 2>/dev/null
     make -C "$download_dir" &>/dev/null
+    fi
     "$download_dir/cbonsai" -p
 }; bonsai
 

@@ -17,7 +17,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let home = env::var("HOME").map(PathBuf::from)?;
     let shortcuts_file = home.join(".shortcuts");
 
-    let mut parsed = if shortcuts_file.exists() {
+    let configured = if shortcuts_file.exists() {
         load_shortcuts(&shortcuts_file)?
     } else {
         eprintln!(
@@ -27,28 +27,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         BTreeMap::new()
     };
 
-    // // Try to discover a local `home/bin` inside the repo layout by walking
-    // // ancestors of the executable and checking for an `home/bin` directory.
-    // if let Some(local_bin) = find_repo_home_bin() {
-    //     add_executable_scripts(&mut parsed, &local_bin, "Local script")?;
-    // }
-
     // Add ~/bin scripts
     let user_bin = home.join("bin");
+    let mut bin_scripts = BTreeMap::new();
     if user_bin.exists() {
-        add_executable_scripts(&mut parsed, &user_bin, "Bin script")?;
+        add_executable_scripts(&mut bin_scripts, &user_bin, "Bin script")?;
     }
 
-    if parsed.is_empty() {
+    let choices = ordered_shortcuts(configured, bin_scripts);
+    if choices.is_empty() {
         eprintln!("Warning: no shortcuts available after loading files and scripts");
         return Ok(());
     }
 
-    let keys: Vec<String> = parsed.keys().cloned().collect();
+    let keys: Vec<String> = choices.iter().map(|(label, _)| label.clone()).collect();
 
     match run_rofi(&keys) {
         Ok(Some(idx)) => {
-            if let Some((_, cmd)) = parsed.iter().nth(idx) {
+            if let Some((_, cmd)) = choices.get(idx) {
                 run_shortcut(cmd);
             }
         }
@@ -140,4 +136,69 @@ fn run_shortcut(cmd: &str) {
     // original python script which used `shell=True`). Use `spawn` so the
     // launcher doesn't block.
     let _ = Command::new("sh").arg("-c").arg(cmd).spawn();
+}
+
+fn ordered_shortcuts(
+    configured: BTreeMap<String, String>,
+    mut bin_scripts: BTreeMap<String, String>,
+) -> Vec<(String, String)> {
+    let mut choices: Vec<_> = configured
+        .into_iter()
+        .map(|(label, command)| {
+            let command = bin_scripts.remove(&label).unwrap_or(command);
+            (label, command)
+        })
+        .collect();
+    choices.extend(bin_scripts);
+    choices
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ordered_shortcuts;
+    use std::collections::BTreeMap;
+
+    #[test]
+    fn configured_shortcuts_appear_before_bin_scripts() {
+        let configured = BTreeMap::from([
+            ("apps: terminal".to_string(), "alacritty".to_string()),
+            ("web: search".to_string(), "browser".to_string()),
+        ]);
+        let bin_scripts = BTreeMap::from([(
+            "Bin script: extract".to_string(),
+            "/home/user/bin/extract".to_string(),
+        )]);
+
+        assert_eq!(
+            ordered_shortcuts(configured, bin_scripts),
+            vec![
+                ("apps: terminal".to_string(), "alacritty".to_string()),
+                ("web: search".to_string(), "browser".to_string()),
+                (
+                    "Bin script: extract".to_string(),
+                    "/home/user/bin/extract".to_string(),
+                ),
+            ]
+        );
+    }
+
+    #[test]
+    fn bin_script_replaces_duplicate_label_without_moving_it() {
+        let configured = BTreeMap::from([(
+            "Bin script: extract".to_string(),
+            "configured command".to_string(),
+        )]);
+        let bin_scripts = BTreeMap::from([(
+            "Bin script: extract".to_string(),
+            "/home/user/bin/extract".to_string(),
+        )]);
+
+        assert_eq!(
+            ordered_shortcuts(configured, bin_scripts),
+            vec![(
+                "Bin script: extract".to_string(),
+                "/home/user/bin/extract".to_string(),
+            )]
+        );
+    }
 }
