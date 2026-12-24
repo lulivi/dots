@@ -56,6 +56,8 @@ for dir in $base_dir/*; do
             "$S_BOLD$F_RED" "$RESET" "$lines_n");
           ;;
       esac
+      branch=$(git symbolic-ref -q --short HEAD) || branch=detached
+      repo_status["$dir_name"]+=" ($branch)"
       # Add the repo name to the ordered array
       repo_status_order+=("$dir_name")
       # Get the max repo name length
