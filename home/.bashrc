@@ -116,3 +116,7 @@ export NVM_DIR="$HOME/.config/nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
+# # Added by LM Studio CLI (lms)
+# export PATH="$PATH:/home/luis/.lmstudio/bin"
+# # End of LM Studio CLI section
+
