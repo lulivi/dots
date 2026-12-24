@@ -1,0 +1,9 @@
+keymap:
+  - name: mcpe-launcher mouse wheel fix
+    window:
+      only: mcpelauncher-client
+    device:
+      only: "Logitech MX Master 3S"
+    remap:
+      SCROLLUP: SCROLLUP
+      SCROLLDOWN: SCROLLDOWN
