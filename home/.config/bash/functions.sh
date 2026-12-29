@@ -69,3 +69,18 @@ ch() {
         cd "$selected_dir"
     fi
 }
+
+# tailscale_switch - switch to the other tailscale account (fzf if several)
+# usage: tailscale_switch
+tailscale_switch() {
+    local _list _choice
+    _list="$(sudo tailscale switch --list)" || return
+    # skip the header and the current account (marked with a trailing *)
+    _choice="$(awk 'NR > 1 && !/\*[[:space:]]*$/' <<< "$_list" \
+        | fzf --select-1 --exit-0 --prompt='Tailscale account: ')"
+    if [ -z "$_choice" ]; then
+        echo "No account selected." >&2
+        return 1
+    fi
+    sudo tailscale switch "${_choice%% *}" && echo "Switched to: $_choice"
+}
