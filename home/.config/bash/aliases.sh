@@ -46,5 +46,6 @@ alias today="date +%d/%m/%y"
 alias tree='tree --dirsfirst -C'
 alias weather="curl wttr.in/~Granada"
 alias docker_multiarch="docker run --privileged --rm tonistiigi/binfmt --install all"
+alias goxrel="make -C ~/g/programs/goxel/ luvrel"
 alias bat="batcat"
 alias logout_user="pkill -u $USER"

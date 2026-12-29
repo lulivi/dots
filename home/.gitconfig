@@ -1,21 +1,14 @@
 [core]
     editor = vim
     excludesfile = ~/.config/git/gitignore
-    # pager = delta
     autocrlf = input
 
-[interactive]
-#     diffFilter = delta
-
 [commit]
-    template = ~/config/git/gitcommit
+    template = ~/.config/git/gitcommit
 
 [pull]
     rebase = false
     ff = only
-
-; [push]
-;     autoSetupRemote = true
 
 [init]
     defaultBranch = main
@@ -37,13 +30,12 @@
     ll  = log --oneline
     superclean = clean -dfx
 
-[delta]
-    side-by-side = true
-    line-numbers = true
-    plus-style = green
-    plus-emph-style = green bold 22
-    minus-style = red
-    minus-emph-style = red bold 52
-
 [diff]
     tool = vimdiff
+[credential "https://github.com"]
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = !/usr/bin/gh auth git-credential
+[user]
+	email = luislivilla@gmail.com
+	name = lulivi
