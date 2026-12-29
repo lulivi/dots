@@ -217,6 +217,13 @@ packages = ["bspwm"]
 description = "sxhkd configuration file."
 packages = ["sxhkd"]
 
+[".config/herdr-app/keys.json"]
+[".config/herdr-app/settings.json"]
+[".config/herdr-app/layouts/easy-llv.json"]
+[".config/herdr-app/mods/sheet-side-groups"]
+[".config/herdr-app/mods/sheet-tabs-split"]
+[".config/herdr-app/themes/cyberpunk.json"]
+
 [".config/wal/reload_services.sh"]
 description = "Script to run after wal theme selection."
 packages = ["python-pywal"]
