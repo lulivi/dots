@@ -6,13 +6,13 @@ profile work1 {
 profile work2 {
     output eDP-1 disable
     output "Dell Inc. DELL U2415 7MT017BA1GLL" enable position 0,0
-    exec swaymsg "focus output DP-2"
+    exec swaymsg "focus output dell work"
 }
 
 profile home {
     output eDP-1 disable
     output DP-2 mode 2560x1440 position 0,0
-    exec swaymsg "focus output HDMI-A-1"
+    exec swaymsg "focus output home"
 }
 
 profile out1 {

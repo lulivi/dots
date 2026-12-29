@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+voxd --trigger-record --lang es

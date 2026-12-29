@@ -21,10 +21,6 @@ endif
 " Line numbers
 set nu
 let line_numbers_str = ':set invnu<CR>'
-if v:version > 703
-    set rnu
-    let line_numbers_str .= ':set invrnu <CR>'
-endif
 exe 'nmap <C-N><C-N> ' . line_numbers_str
 nmap <C-S><C-S> :set invlist<CR>
 
@@ -32,6 +28,9 @@ nmap <C-S><C-S> :set invlist<CR>
 set expandtab
 set tabstop=4
 set shiftwidth=4
+
+" File browser
+let g:netrw_winsize = -35
 
 " Smart indent
 set smartindent

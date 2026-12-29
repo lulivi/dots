@@ -42,9 +42,11 @@ prepend_paths_to_variable "PATH" \
     "$HOME/.cargo/bin" \
     "$HOME/.screenlayout" \
     "$HOME/.opencode/bin" \
-    "$HOME/bin"
-
-export PATH=$PATH:/opt/tools/python/3.6/bin
+    "$HOME/bin" \
+    "$HOME/.pyenv/versions/3.6.15/bin" \
+    "$HOME/.pyenv/versions/3.11.17/bin" \
+    "$HOME/.local/go/bin" \
+    "$HOME/programs/groovy-5.1.4/bin"
 
 # Load util shell scripts
 for shell_script in "$HOME/.config/bash/"*.sh; do
@@ -100,13 +102,12 @@ eval "$(ssh-agent)"
 bonsai() {
     local download_dir="$HOME/.cache/bonsai_repo"
     if [ ! -f "$download_dir/cbonsai" ]; then
-    mkdir -p $download_dir
-    git clone https://gitlab.com/jallbrit/cbonsai "$download_dir" 2>/dev/null
-    make -C "$download_dir" &>/dev/null
+        mkdir -p $download_dir
+        git clone https://gitlab.com/jallbrit/cbonsai "$download_dir" 2>/dev/null
+        make -C "$download_dir" &>/dev/null
     fi
     "$download_dir/cbonsai" -p
 }; bonsai
-
 
 
 # opencode
@@ -116,7 +117,7 @@ export NVM_DIR="$HOME/.config/nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
-# # Added by LM Studio CLI (lms)
-# export PATH="$PATH:/home/luis/.lmstudio/bin"
-# # End of LM Studio CLI section
-
+# PYENV
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - bash)"

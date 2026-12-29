@@ -260,6 +260,9 @@ description = "Show base16 fg/bg color combinations."
 ["bin/tput_color_table.sh"]
 description = "Show all ANSI colors with their correspondent index."
 
+["bin/voice_to_text"]
+description = "Convert voice to text using VoxD."
+
 ["bin/vm"]
 description = "Manage VirtualBox VM running without GUI."
 packages = [ "virtualbox",]

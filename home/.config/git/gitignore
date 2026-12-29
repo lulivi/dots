@@ -1,4 +1,6 @@
 .env*
+.superpowers/
 .worktrees/
-.claude/
 docs/plans/
+docs/superpowers/
+ignoredir/
