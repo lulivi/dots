@@ -46,6 +46,8 @@ packages = [ "git",]
 
 [".config/herdr-app/layouts/easy-llv.json"]
 
+[".config/herdr-app/mods/branch-changes"]
+
 [".config/herdr-app/mods/sheet-side-groups"]
 
 [".config/herdr-app/mods/sheet-tabs-split"]

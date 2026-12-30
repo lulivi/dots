@@ -229,65 +229,103 @@
           "window_drag": true
         },
         {
-          "id": "sidebar-selector",
-          "type": "block",
-          "content": {
-            "mod": "sheet-side-groups",
-            "props": {
-              "part": "selector"
-            }
-          },
-          "size": {
-            "px": 34
-          }
-        },
-        {
-          "id": "sidebar-lists",
-          "type": "stack",
+          "id": "sidebar-body",
+          "type": "row",
           "children": [
             {
-              "id": "spaces",
-              "type": "block",
-              "content": {
-                "mod": "sheet-side-groups",
-                "props": {
-                  "part": "spaces"
+              "id": "sidebar-main",
+              "type": "column",
+              "children": [
+                {
+                  "id": "sidebar-selector",
+                  "type": "block",
+                  "content": {
+                    "mod": "sheet-side-groups",
+                    "props": {
+                      "part": "selector"
+                    }
+                  },
+                  "size": {
+                    "px": 34
+                  }
+                },
+                {
+                  "id": "sidebar-lists",
+                  "type": "stack",
+                  "children": [
+                    {
+                      "id": "spaces",
+                      "type": "block",
+                      "content": {
+                        "mod": "sheet-side-groups",
+                        "props": {
+                          "part": "spaces"
+                        }
+                      },
+                      "size": {
+                        "weight": 1
+                      },
+                      "min": 90
+                    },
+                    {
+                      "id": "agents",
+                      "type": "block",
+                      "content": {
+                        "mod": "sheet-side-groups",
+                        "props": {
+                          "part": "agents"
+                        }
+                      },
+                      "size": {
+                        "weight": 1
+                      },
+                      "min": 90
+                    }
+                  ],
+                  "active": "spaces"
+                },
+                {
+                  "id": "sidebar-footer",
+                  "type": "block",
+                  "content": {
+                    "mod": "sheet-side",
+                    "props": {
+                      "part": "foot"
+                    }
+                  },
+                  "size": {
+                    "px": 32
+                  }
                 }
-              },
-              "size": {
-                "weight": 1
-              },
-              "min": 90
+              ],
+              "resizable": false
             },
             {
-              "id": "agents",
-              "type": "block",
-              "content": {
-                "mod": "sheet-side-groups",
-                "props": {
-                  "part": "agents"
+              "id": "sidebar-edge",
+              "type": "column",
+              "children": [
+                {
+                  "id": "sidebar-line",
+                  "type": "row",
+                  "children": [],
+                  "background": "border"
+                },
+                {
+                  "id": "sidebar-line-end",
+                  "type": "row",
+                  "children": [],
+                  "size": {
+                    "px": 8
+                  }
                 }
-              },
+              ],
               "size": {
-                "weight": 1
+                "px": 1
               },
-              "min": 90
+              "resizable": false
             }
           ],
-          "active": "spaces"
-        },
-        {
-          "id": "sidebar-footer",
-          "type": "block",
-          "content": {
-            "mod": "sheet-side",
-            "props": {
-              "part": "foot"
-            }
-          },
-          "size": {
-            "px": 32
-          }
+          "resizable": false
         }
       ],
       "size": {
@@ -381,7 +419,7 @@
                           "id": "changes",
                           "type": "block",
                           "content": {
-                            "mod": "changes",
+                            "mod": "branch-changes",
                             "props": {
                               "bare": true
                             }

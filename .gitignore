@@ -89,6 +89,10 @@ ipython_config.py
 #   install all needed dependencies.
 #Pipfile.lock
 
+# herdr
+home/.config/herdr-app/mods/*/gpui-kit.d.ts
+home/.config/herdr-app/mods/*/jsconfig.json
+
 # celery beat schedule file
 celerybeat-schedule
 
@@ -127,3 +131,4 @@ dmypy.json
 
 # Selected files
 automation/selected_files.txt
+

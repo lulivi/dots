@@ -51,7 +51,11 @@ prepend_paths_to_variable "PATH" \
 # Load util shell scripts
 for shell_script in "$HOME/.config/bash/"*.sh; do
     # shellcheck source=/dev/null
-    [ -r "$shell_script" ] && . "$shell_script" && printf 'Loading `%s`...\n' "$shell_script" || echo "Error $shell_script"
+    if [ -r "$shell_script" ] && . "$shell_script"; then
+        [[ $- == *i* ]] && printf 'Loading `%s`...\n' "$shell_script"
+    else
+        echo "Error $shell_script" >&2
+    fi
 done
 
 #
