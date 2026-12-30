@@ -1,6 +1,7 @@
 import { View, div, image } from "gpui-kit";
 import { h_flex, v_flex, ScrollHandle } from "gpui-base";
-import { agents, checking, hc, keys, layout, openOverlay, props, run, setShared, shared, spaces, theme, updates, window } from "herdr";
+import { agents, checking, hc, keys, layout, openOverlay, props, run, setShared, shared, spaces, theme, updates, window, settings, terminals, closeOverlay } from "herdr";
+import { PREVIEW_HEIGHT, previewHover, previewClosed } from "./preview-prototype.js";
 import { AgentList, groupedBySpace } from "./agents.js";
 import { SidebarMenu, formatShortcut, icon } from "./menus.js";
 import { SpaceList } from "./spaces.js";
@@ -14,6 +15,10 @@ export default class SheetSide extends View {
     if (options?.groupAction) { this.groupDialog = new GroupDialog(options, cx); return; }
     if (options?.menu) { this.menu = new SidebarMenu(options, cx); return; }
     this.part = options?.part ?? "spaces";
+    if (this.part === "preview") {
+      this.previewOverlay = options.overlay;
+      return;
+    }
     const persist = !checking();
     if (this.part === "spaces") {
       this.spaces = new SpaceList(cx, persist);
@@ -204,7 +209,33 @@ export default class SheetSide extends View {
           .on_click(toggleSidebar).child("»"))));
   }
 
+  close() {
+    if (this.previewOverlay) previewClosed(this.previewOverlay);
+  }
+
   render() {
+    if (this.part === "preview") {
+      const t = theme();
+      const terminal = terminals().find(item => item.address === props().terminal);
+      return h_flex().id("agent-preview-header").size_full().px(12).gap(8).items_center()
+        .bg(t.surface).border_b(1).border_color(t.border).text_size(12).text_color(t.foreground)
+        .child(div().flex_1().truncate().child(terminal?.name || terminal?.program?.name || props().terminal))
+        .child(div().id("preview-close").px(8).py(2).rounded(5).cursor_pointer()
+          .tooltip("Close preview").hover(style => style.bg(t.hover))
+          .on_mouse_down("left", (_event, cx) => cx.stop_propagation())
+          .on_click((_event, cx) => {
+            cx.stop_propagation();
+            closeOverlay(this.previewOverlay);
+            previewClosed(this.previewOverlay);
+          }).child("x"))
+        .on_window_mouse_move((event, cx) => {
+          const { x, y } = event.local_position;
+          const zoom = settings().zoom ?? 1;
+          const inside = x >= -8 * zoom && x <= event.bounds.width + 8 * zoom
+            && y >= -8 * zoom && y <= PREVIEW_HEIGHT * zoom + 8 * zoom;
+          previewHover(this.previewOverlay, inside, cx);
+        });
+    }
     const t = theme();
     if (this.groupDialog) return this.groupDialog.render(t);
     if (this.menu) return this.menu.render(t);

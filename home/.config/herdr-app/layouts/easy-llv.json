@@ -263,7 +263,7 @@
               "id": "agents",
               "type": "block",
               "content": {
-                "mod": "sheet-side",
+                "mod": "sheet-side-groups",
                 "props": {
                   "part": "agents"
                 }

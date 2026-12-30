@@ -9,5 +9,11 @@
   "terminal_cell_width": 1,
   "terminal_scroll_speed": 1,
   "minimum_contrast": 1,
-  "appearance": "dark"
+  "appearance": "dark",
+  "notifications": "system",
+  "layouts": {
+    "easy-llv": {
+      "pane_gaps": "4"
+    }
+  }
 }
