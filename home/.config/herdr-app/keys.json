@@ -60,6 +60,116 @@
     "f2": "tab.rename",
     "shift-f2": "space.rename"
   },
+  "layout:herdr-powertools": {
+    "alt-p": "mod.open:go-to",
+    "alt-shift-p": "mark-agents-unread.next-attention",
+    "alt-o": "mod.open:go-to-file",
+    "alt-e": "tabs-names.toggle-editor",
+    "alt-g": "tabs-names.toggle-git",
+    "alt-shift-f": "project-search.toggle",
+    "f4": "project-search.next",
+    "shift-f4": "project-search.prev",
+    "alt-q": "mod.open:quick-actions",
+    "alt-shift-u": "mod.open:agent-usage",
+    "ctrl-shift-h": "hide-names.toggle",
+    "ctrl-shift-m": "mod.open:machine-stats",
+    "alt-shift-left": "back-and-forward.back",
+    "alt-shift-right": "back-and-forward.forward",
+    "alt-shift-z": "file-explorer.undo",
+    "alt-shift-1": "agent.select:1",
+    "alt-shift-2": "agent.select:2",
+    "alt-shift-3": "agent.select:3",
+    "alt-shift-4": "agent.select:4",
+    "alt-shift-5": "agent.select:5",
+    "alt-shift-6": "agent.select:6",
+    "alt-shift-7": "agent.select:7",
+    "alt-shift-8": "agent.select:8",
+    "alt-shift-9": "agent.select:9"
+  },
+  "layout:lulivi": {
+    "alt-p": "mod.open:go-to",
+    "alt-shift-p": "mark-agents-unread.next-attention",
+    "alt-o": "mod.open:go-to-file",
+    "alt-e": "tabs-names.toggle-editor",
+    "alt-g": "tabs-names.toggle-git",
+    "alt-shift-f": "project-search.toggle",
+    "f4": "project-search.next",
+    "shift-f4": "project-search.prev",
+    "alt-q": "mod.open:quick-actions",
+    "alt-shift-u": "mod.open:agent-usage",
+    "ctrl-shift-h": "hide-names.toggle",
+    "ctrl-shift-m": "mod.open:machine-stats",
+    "alt-shift-left": "back-and-forward.back",
+    "alt-shift-right": "back-and-forward.forward",
+    "alt-shift-z": "file-explorer.undo",
+    "alt-shift-1": "agent.select:1",
+    "alt-shift-2": "agent.select:2",
+    "alt-shift-3": "agent.select:3",
+    "alt-shift-4": "agent.select:4",
+    "alt-shift-5": "agent.select:5",
+    "alt-shift-6": "agent.select:6",
+    "alt-shift-7": "agent.select:7",
+    "alt-shift-8": "agent.select:8",
+    "alt-shift-9": "agent.select:9"
+  },
+  "mod:file-editor": {
+    "ctrl-s": "file-editor.save",
+    "ctrl-f": "file-editor.find",
+    "ctrl-w": "file-editor.close",
+    "ctrl-h": "file-editor.replace",
+    "f3": "file-editor.find-next",
+    "shift-f3": "file-editor.find-prev",
+    "escape": "file-editor.escape",
+    "ctrl-b": "file-editor.bold",
+    "ctrl-i": "file-editor.italic",
+    "ctrl-e": "file-editor.code",
+    "ctrl-k": "file-editor.link",
+    "ctrl-shift-8": "file-editor.bullets",
+    "ctrl-shift-7": "file-editor.numbers",
+    "ctrl-shift-9": "file-editor.tasks",
+    "ctrl-/": "file-editor.comment",
+    "ctrl-shift-d": "file-editor.duplicate",
+    "ctrl-d": "file-editor.next-same",
+    "alt-f3": "file-editor.next-change",
+    "alt-shift-f3": "file-editor.prev-change",
+    "ctrl-\\": "file-editor.split-right",
+    "ctrl-shift-\\": "file-editor.other-side"
+  },
+  "mod:file-editor > Input": {
+    "ctrl-f": "file-editor.find",
+    "ctrl-w": "file-editor.close",
+    "ctrl-\\": "file-editor.split-right",
+    "ctrl-shift-\\": "file-editor.other-side"
+  },
+  "mod:file-explorer": {
+    "alt-shift-c": "file-explorer.copy-path",
+    "alt-shift-r": "file-explorer.copy-relative-path",
+    "delete": "file-explorer.delete",
+    "alt-n": "file-explorer.new-file",
+    "alt-shift-n": "file-explorer.new-folder"
+  },
+  "mod:project-search": {
+    "alt-enter": "project-search.replace-all"
+  },
+  "mod:project-search > Input": {
+    "alt-shift-f": "project-search.toggle",
+    "down": "project-search.list",
+    "tab": "project-search.tab",
+    "shift-tab": "project-search.back-tab",
+    "alt-enter": "project-search.replace-all"
+  },
+  "mod:quick-actions": {
+    "ctrl-n": "quick-actions.new",
+    "ctrl-e": "quick-actions.edit"
+  },
+  "mod:go-to > Input": {
+    "up": "go-to.up",
+    "down": "go-to.down"
+  },
+  "mod:go-to-file > Input": {
+    "up": "go-to-file.up",
+    "down": "go-to-file.down"
+  },
   "terminal": {
     "ctrl-backspace": "send:\u0017",
     "ctrl-left": "send:\u001bb",

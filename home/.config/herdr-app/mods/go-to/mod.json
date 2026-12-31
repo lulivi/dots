@@ -1,0 +1,20 @@
+{
+  "place": "none",
+  "title": "Go To",
+  "overlay": {
+    "kind": "popup",
+    "at": "top",
+    "offset": 40,
+    "width": 668,
+    "height": 0.85
+  },
+  "palette": [
+    {
+      "title": "Go To…",
+      "command": "mod.open",
+      "args": { "name": "go-to" },
+      "group": "Agents",
+      "words": "switch space tab terminal pane agent attention unread"
+    }
+  ]
+}

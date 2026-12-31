@@ -1,0 +1,22 @@
+{
+  "place": "none",
+  "title": "Agents",
+  "cloned_from": {
+    "name": "agents",
+    "version": "0.1.16"
+  },
+  "palette": [
+    {
+      "title": "Go to next agent needing attention",
+      "command": "mark-agents-unread.next-attention",
+      "group": "Agents",
+      "words": "waiting blocked finished unread"
+    },
+    {
+      "title": "Mark agent unread / read",
+      "command": "mark-agents-unread.toggle",
+      "group": "Agents",
+      "words": "unread read mark"
+    }
+  ]
+}

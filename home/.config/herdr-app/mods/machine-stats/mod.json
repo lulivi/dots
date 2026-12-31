@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Machine Stats",
+  "overlay": { "kind": "dialog", "width": 340 },
+  "palette": [
+    { "title": "Machine Stats: choose machines…", "command": "mod.open", "args": { "name": "machine-stats" }, "group": "PowerMods", "words": "cpu ram disk machines hide show stats" }
+  ]
+}

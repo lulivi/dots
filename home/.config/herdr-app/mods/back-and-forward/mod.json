@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Back and Forward",
+  "palette": [
+    { "title": "Go back", "command": "back-and-forward.back", "group": "Navigation" },
+    { "title": "Go forward", "command": "back-and-forward.forward", "group": "Navigation" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Power Tools Settings",
+  "overlay": { "kind": "dialog", "width": 880 },
+  "palette": [
+    { "title": "Power Tools Settings…", "command": "mod.open", "args": { "name": "powertools-settings" }, "words": "preferences features spotify machine stats refresh containers ddev external apps quick actions launchers timeout agent usage docker devcontainer tab bar toolbar labels icons" }
+  ]
+}

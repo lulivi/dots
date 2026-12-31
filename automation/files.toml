@@ -44,15 +44,55 @@ packages = [ "git",]
 
 [".config/herdr-app/keys.json"]
 
-[".config/herdr-app/layouts/easy-llv.json"]
+[".config/herdr-app/layouts/lulivi.json"]
 
-[".config/herdr-app/mods/branch-changes"]
+[".config/herdr-app/licenses/powertools"]
 
-[".config/herdr-app/mods/sheet-side-groups"]
+[".config/herdr-app/mods/agent-usage"]
 
-[".config/herdr-app/mods/sheet-tabs-split"]
+[".config/herdr-app/mods/back-and-forward"]
 
-[".config/herdr-app/mods/files-compact"]
+[".config/herdr-app/mods/editor-links"]
+
+[".config/herdr-app/mods/file-editor"]
+
+[".config/herdr-app/mods/file-explorer"]
+
+[".config/herdr-app/mods/git-diff"]
+
+[".config/herdr-app/mods/git-panel"]
+
+[".config/herdr-app/mods/go-to"]
+
+[".config/herdr-app/mods/go-to-file"]
+
+[".config/herdr-app/mods/hide-names"]
+
+[".config/herdr-app/mods/holiday-goodies"]
+
+[".config/herdr-app/mods/issues"]
+
+[".config/herdr-app/mods/lulivi-spaces"]
+
+[".config/herdr-app/mods/machine-stats"]
+
+[".config/herdr-app/mods/mark-agents-unread"]
+
+[".config/herdr-app/mods/pane-menu"]
+
+[".config/herdr-app/mods/pane-names"]
+
+[".config/herdr-app/mods/powertools-settings"]
+
+[".config/herdr-app/mods/project-search"]
+
+[".config/herdr-app/mods/quick-actions"]
+
+[".config/herdr-app/mods/side-names"]
+
+[".config/herdr-app/mods/tabs-names"]
+
+[".config/herdr-app/mods/toast-names"]
 
 [".config/herdr-app/settings.json"]
 

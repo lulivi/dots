@@ -1,0 +1,28 @@
+{
+  "place": "none",
+  "title": "Lulivi Spaces",
+  "cloned_from": {
+    "name": "spaces-sidebar",
+    "version": "0.1.21"
+  },
+  "palette": [
+    {
+      "title": "New folder (lulivi)",
+      "command": "lulivi-spaces.new-folder",
+      "group": "Spaces",
+      "words": "folder group"
+    },
+    {
+      "title": "Fold all folders (lulivi)",
+      "command": "lulivi-spaces.fold-all",
+      "group": "Spaces",
+      "words": "collapse folders"
+    },
+    {
+      "title": "Unfold all folders (lulivi)",
+      "command": "lulivi-spaces.unfold-all",
+      "group": "Spaces",
+      "words": "expand folders"
+    }
+  ]
+}

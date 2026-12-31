@@ -1,0 +1,15 @@
+{
+  "place": "none",
+  "cloned_from": {
+    "name": "workspace-status",
+    "version": "0.1.19"
+  },
+  "palette": [
+    {
+      "title": "Hide names / Show names",
+      "command": "hide-names.toggle",
+      "group": "View",
+      "words": "hide names screenshot privacy alias show fake"
+    }
+  ]
+}
