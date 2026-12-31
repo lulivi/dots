@@ -409,9 +409,10 @@
                           "id": "files",
                           "type": "block",
                           "content": {
-                            "mod": "files",
+                            "mod": "files-compact",
                             "props": {
-                              "bare": true
+                              "bare": true,
+                              "font_size": 12
                             }
                           }
                         },
@@ -421,7 +422,8 @@
                           "content": {
                             "mod": "branch-changes",
                             "props": {
-                              "bare": true
+                              "bare": true,
+                              "font_size": 12
                             }
                           }
                         }
@@ -434,7 +436,7 @@
                     "px": 368
                   },
                   "min": 280,
-                  "max": 900,
+                  "max": 1800,
                   "padding": [
                     1,
                     0

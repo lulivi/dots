@@ -52,6 +52,8 @@ packages = [ "git",]
 
 [".config/herdr-app/mods/sheet-tabs-split"]
 
+[".config/herdr-app/mods/files-compact"]
+
 [".config/herdr-app/settings.json"]
 
 [".config/herdr-app/themes/cyberpunk.json"]
