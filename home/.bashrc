@@ -103,6 +103,22 @@ fi
 # SSH
 eval "$(ssh-agent)"
 
+export NVM_DIR="$HOME/.config/nvm"
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+    . "$NVM_DIR/nvm.sh"
+fi
+if [ -s "$NVM_DIR/bash_completion" ]; then
+    . "$NVM_DIR/bash_completion"
+fi
+
+# PYENV
+export PYENV_ROOT="$HOME/.pyenv"
+if [ -d $PYENV_ROOT/bin ]; then
+    export PATH="$PYENV_ROOT/bin:$PATH"
+    eval "$(pyenv init - bash)"
+fi
+
+
 bonsai() {
     local download_dir="$HOME/.cache/bonsai_repo"
     if [ ! -f "$download_dir/cbonsai" ]; then
@@ -112,16 +128,3 @@ bonsai() {
     fi
     "$download_dir/cbonsai" -p
 }; bonsai
-
-
-# opencode
-export PATH=/home/luis/.opencode/bin:$PATH
-
-export NVM_DIR="$HOME/.config/nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-
-# PYENV
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - bash)"
